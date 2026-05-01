@@ -1,0 +1,61 @@
+<x-guest-layout>
+    <div class="mb-10 text-center">
+        <h2 class="font-playfair text-4xl font-black italic text-charcoal mb-2">Bon retour.</h2>
+        <p class="font-outfit text-xs text-charcoal/40 font-bold uppercase tracking-widest">Connectez-vous à votre espace</p>
+    </div>
+
+    <!-- Session Status -->
+    <x-auth-session-status class="mb-4" :status="session('status')" />
+
+    <form method="POST" action="{{ route('login') }}" class="space-y-8">
+        @csrf
+
+        <!-- Email Address -->
+        <div>
+            <x-input-label for="email" value="Email" class="font-bold uppercase tracking-widest text-[9px] text-charcoal/60 mb-2 ml-4" />
+            <x-text-input id="email" class="block w-full px-6 py-4" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" placeholder="votre@email.com" />
+            <x-input-error :messages="$errors->get('email')" class="mt-2 ml-4" />
+        </div>
+
+        <!-- Password -->
+        <div>
+            <div class="flex justify-between items-center mb-2 ml-4 mr-4">
+                <x-input-label for="password" value="Mot de passe" class="font-bold uppercase tracking-widest text-[9px] text-charcoal/60" />
+                @if (Route::has('password.request'))
+                    <a class="text-[9px] font-bold uppercase tracking-widest text-indigo-600 hover:text-charcoal transition-colors" href="{{ route('password.request') }}">
+                        Oublié ?
+                    </a>
+                @endif
+            </div>
+
+            <x-text-input id="password" class="block w-full px-6 py-4"
+                            type="password"
+                            name="password"
+                            required autocomplete="current-password" 
+                            placeholder="••••••••" />
+
+            <x-input-error :messages="$errors->get('password')" class="mt-2 ml-4" />
+        </div>
+
+        <!-- Remember Me -->
+        <div class="flex items-center justify-between ml-4">
+            <label for="remember_me" class="inline-flex items-center cursor-pointer group">
+                <input id="remember_me" type="checkbox" class="w-4 h-4 rounded-md border-charcoal/10 text-indigo-600 focus:ring-indigo-600 transition-all" name="remember">
+                <span class="ms-3 text-[10px] font-bold uppercase tracking-widest text-charcoal/40 group-hover:text-charcoal transition-colors">Se souvenir de moi</span>
+            </label>
+        </div>
+
+        <div class="flex flex-col gap-6">
+            <x-primary-button class="w-full justify-center py-5">
+                Connexion
+            </x-primary-button>
+
+            @if (Route::has('register'))
+                <p class="text-center text-[10px] font-bold uppercase tracking-widest text-charcoal/30">
+                    Pas encore de compte ? 
+                    <a href="{{ route('register') }}" class="text-charcoal hover:text-indigo-600 transition-colors ml-1">S'inscrire</a>
+                </p>
+            @endif
+        </div>
+    </form>
+</x-guest-layout>
